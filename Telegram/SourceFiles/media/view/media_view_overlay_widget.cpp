@@ -5904,7 +5904,7 @@ void OverlayWidget::playbackPauseResume() {
 	} else if (_streamed->instance.player().paused()) {
 		_streamed->instance.resume();
 		updatePlaybackState();
-		playbackPauseMusic();
+		//playbackPauseMusic();
 	} else {
 		_streamed->instance.pause();
 		updatePlaybackState();
@@ -6022,7 +6022,7 @@ void OverlayWidget::startStreamingAt(
 	if (_streamingStartPaused || frameSeek != Streaming::FrameSeek::None) {
 		_streamed->instance.pause();
 	} else {
-		playbackPauseMusic();
+		//playbackPauseMusic();
 		_streamedQualityChangeFinished = false;
 	}
 	_streamed->pausedBySeek = false;
@@ -6487,7 +6487,7 @@ void OverlayWidget::playbackResumeOnCall() {
 		_streamed->resumeOnCallEnd = false;
 		_streamed->instance.resume();
 		updatePlaybackState();
-		playbackPauseMusic();
+		//playbackPauseMusic();
 	}
 }
 
