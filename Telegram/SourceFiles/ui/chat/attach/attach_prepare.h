@@ -127,6 +127,8 @@ struct PreparedFile {
 	std::shared_ptr<Media::Encode::Job> animationJob;
 	std::shared_ptr<PreparedFileArchive> archive;
 	std::shared_ptr<const QString> temporaryPath;
+	QByteArray referenceData;
+	bool isReference = false;
 };
 
 [[nodiscard]] bool CanBeInAlbumType(PreparedFile::Type type, AlbumType album);
