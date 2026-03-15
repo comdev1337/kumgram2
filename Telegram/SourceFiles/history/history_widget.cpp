@@ -78,6 +78,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_forum_topic.h"
 #include "data/data_group_call.h"
 #include "data/data_histories.h"
+#include "data/data_media_types.h"
 #include "data/data_message_reactions.h"
 #include "data/data_peer_values.h" // Data::AmPremiumValue.
 #include "data/data_photo.h"
@@ -8336,7 +8337,7 @@ bool HistoryWidget::confirmSendingFiles(
 bool HistoryWidget::canSendFiles(not_null<const QMimeData*> data) const {
 	if (!canWriteMessage()) {
 		return false;
-	} else if (data->hasImage()) {
+	} else if (data->hasImage() || data->hasFormat(u"application/x-td-media-ref"_q)) {
 		return true;
 	} else if (const auto urls = Core::ReadMimeUrls(data); !urls.empty()) {
 		if (ranges::all_of(urls, &QUrl::isLocalFile)) {
@@ -8355,6 +8356,14 @@ bool HistoryWidget::confirmSendingFiles(
 			_composeSearch->hideAnimated();
 		} else {
 			return false;
+		}
+	}
+
+	if (data->hasFormat(u"application/x-td-media-ref"_q)) {
+		auto list = Storage::ReadMediaRef(data);
+		if (!list.files.empty()) {
+			confirmSendingFiles(std::move(list), insertTextOnCancel);
+			return true;
 		}
 	}
 

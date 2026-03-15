@@ -14,6 +14,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "base/platform/base_platform_haptic.h"
 #include "base/platform/base_platform_info.h"
 #include "base/qt/qt_common_adapters.h"
+#include "base/qt/qt_key_modifiers.h"
 #include "base/base_file_utilities.h"
 #include "base/event_filter.h"
 #include "base/power_save_blocker.h"
@@ -52,6 +53,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_user.h"
 #include "history/view/media/history_view_media.h"
 #include "history/view/media/history_view_media_common.h"
+#include "history/view/history_view_context_menu.h"
 #include "history/view/reactions/history_view_reactions_selector.h"
 #include "history/view/history_view_group_call_bar.h"
 #include "history/history.h"
@@ -2438,6 +2440,11 @@ void OverlayWidget::fillContextMenuActions(
 					: tr::lng_mediaview_copy(tr::now)),
 				[=] { copyMedia(); },
 				&st::mediaMenuIconCopy);
+			if (_message && _message->allowsForward()) {
+				addAction("Copy By Ref", [=] {
+					HistoryView::CopyMediaByRef(false, { _message });
+				}, &st::mediaMenuIconCopy);
+			}
 		}
 	}
 	if ((_photo && _photo->hasAttachedStickers())
