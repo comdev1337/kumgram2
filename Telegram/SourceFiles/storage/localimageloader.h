@@ -236,6 +236,9 @@ struct FilePrepareResult {
 
 	std::shared_ptr<FilePrepareResult> videoCover;
 
+	bool isReference = false;
+	QByteArray referenceData;
+
 	void setFileData(const QByteArray &filedata);
 	void setThumbData(const QByteArray &thumbdata);
 
@@ -279,6 +282,7 @@ public:
 		uint64 idOverride = 0;
 		QString displayName;
 		std::shared_ptr<const QString> temporaryPath;
+		QByteArray referenceData;
 	};
 
 	struct VoiceArgs {
@@ -360,6 +364,7 @@ private:
 	bool _animationAsGif = true;
 	std::shared_ptr<Ui::PreparedFileArchive> _archive;
 	std::shared_ptr<const QString> _temporaryPath;
+	QByteArray _referenceData;
 
 	std::shared_ptr<FilePrepareResult> _result;
 

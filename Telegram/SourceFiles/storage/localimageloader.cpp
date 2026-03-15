@@ -19,11 +19,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/file_utilities.h"
 #include "core/mime_type.h"
 #include "data/data_document.h"
+#include "data/data_photo.h"
 #include "data/data_session.h"
 #include "data/data_user.h"
 #include "editor/video/video_editor_common.h"
 #include "history/history.h"
 #include "history/history_item.h"
+#include "history/history_item_helpers.h"
 #include "lang/lang_keys.h"
 #include "lottie/lottie_animation.h"
 #include "main/main_session.h"
@@ -513,7 +515,8 @@ FileLoadTask::FileLoadTask(Args &&args)
 , _animationJob(std::move(args.animationJob))
 , _animationAsGif(args.animationAsGif)
 , _archive(std::move(args.archive))
-, _temporaryPath(std::move(args.temporaryPath)) {
+, _temporaryPath(std::move(args.temporaryPath))
+, _referenceData(std::move(args.referenceData)) {
 	Expects(_to.options.scheduled
 		|| _to.options.shortcutId
 		|| !_to.replaceMediaOf
@@ -731,6 +734,15 @@ void FileLoadTask::process(ProcessArgs &&args) {
 	});
 	_result->temporaryPath = _temporaryPath;
 	_result->transcription = _transcription;
+
+	if (!_referenceData.isEmpty()) {
+		_result->isReference = true;
+		_result->referenceData = _referenceData;
+		_result->type = _type;
+		_result->partssize = 0;
+		return;
+	}
+
 	if (const auto cover = _videoCover.get()) {
 		cover->process();
 		if (const auto &result = cover->peekResult()) {
@@ -1344,7 +1356,7 @@ void FileLoadTask::finish() {
 		return;
 	}
 	const auto premium = session->user()->isPremium();
-	if (!_result || !_result->filesize || _result->filesize < 0) {
+	if (!_result || (!_result->isReference && (!_result->filesize || _result->filesize < 0))) {
 		Ui::show(
 			Ui::MakeInformBox(_invalidVoiceFile
 				? tr::lng_send_voice_file_failed(tr::now)
@@ -1353,8 +1365,8 @@ void FileLoadTask::finish() {
 				: tr::lng_send_image_empty(tr::now, lt_name, _filepath)),
 			Ui::LayerOption::KeepOther);
 		removeFromAlbum();
-	} else if (_result->filesize > kFileSizePremiumLimit
-		|| (_result->filesize > kFileSizeLimit && !premium)) {
+	} else if (!_result->isReference && (_result->filesize > kFileSizePremiumLimit
+		|| (_result->filesize > kFileSizeLimit && !premium))) {
 		Ui::show(
 			Box(FileSizeLimitBox, session, _result->filesize, nullptr),
 			Ui::LayerOption::KeepOther);
