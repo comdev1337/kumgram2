@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/rect_part.h"
 
 #include <QtCore/QSemaphore>
+#include <QtCore/QSize>
 #include <deque>
 
 class QPainter;
@@ -48,7 +49,8 @@ struct PreparedFileInformation {
 		bool hasAudio = false;
 		bool thumbnailPending = false;
 		crl::time duration = -1;
-		// Raw frame, never modified.
+		QSize dimensions;
+		// Always the raw frame at |modifications.cover|, never modified.
 		QImage thumbnail;
 		// Where |thumbnail| starts in the file, zero for its first frame.
 		crl::time thumbnailTime = 0;
