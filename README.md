@@ -1,3 +1,45 @@
+# kumgram2
+
+Meme fork of [Telegram Desktop](https://github.com/telegramdesktop/tdesktop), kept rebased on upstream `dev`.
+
+## Features
+
+| Commit | Change |
+| --- | --- |
+| [`1400b65435`](https://github.com/comdev1337/kumgram2/commit/1400b65435) | Playback speed options: 0.1×–14×, step 0.25× (upstream caps at 0.5×–2.5×) |
+| [`434e15ff2f`](https://github.com/comdev1337/kumgram2/commit/434e15ff2f) | Don't pause music when a video's audio plays |
+| [`3206d85825`](https://github.com/comdev1337/kumgram2/commit/3206d85825) | Improve account-adding flow |
+| [`657fd8a517`](https://github.com/comdev1337/kumgram2/commit/657fd8a517) | Essential script to generate improved app icons/logos |
+| [`6a9b9a6959`](https://github.com/comdev1337/kumgram2/commit/6a9b9a6959) | Disable MSVC generating gigabytes of `.pdb` garbage on every build. Prevent 100% CPU usage. |
+| [`c84a253c24`](https://github.com/comdev1337/kumgram2/commit/c84a253c24) | Right-click the speed gear to toggle speedup |
+| [`2fc2211f33`](https://github.com/comdev1337/kumgram2/commit/2fc2211f33) | Shift + mouse wheel to set playback speed |
+| [`c6f6297731`](https://github.com/comdev1337/kumgram2/commit/c6f6297731) | Helper script to parse video API JSON |
+| [`f32860f1bf`](https://github.com/comdev1337/kumgram2/commit/f32860f1bf) | Allow forwarding fake channels (fake and gay client-side restriction) |
+| [`5942ae84e7`](https://github.com/comdev1337/kumgram2/commit/5942ae84e7) | Experimental: copy/paste files by reference, combine into groups, no reupload required |
+| [`cc54c1a0d1`](https://github.com/comdev1337/kumgram2/commit/cc54c1a0d1) | Support 8K video upload and playback |
+| [`7e28cb8f1a`](https://github.com/comdev1337/kumgram2/commit/7e28cb8f1a) | Follow links inside timestamps in blockquotes |
+| [`2a704caf66`](https://github.com/comdev1337/kumgram2/commit/2a704caf66) | Embed `.webm`, `.mkv` and `.m4v` video files |
+| [`c59181b0be`](https://github.com/comdev1337/kumgram2/commit/c59181b0be) | Script to prepare dependency build garbage |
+| [`2e7555e077`](https://github.com/comdev1337/kumgram2/commit/2e7555e077) | Paste Excel selections as article tables |
+| [`b1f5333cdf`](https://github.com/comdev1337/kumgram2/commit/b1f5333cdf) | Allow saving and copying restricted channel posts (fake and gay client-side restriction) |
+| [`6d4860ef71`](https://github.com/comdev1337/kumgram2/commit/6d4860ef71) | Kill malicious client-side transcoding of "unsupported" video (`.webm`, `.mkv`, `.m4v`) on upload |
+| [`022204c4d6`](https://github.com/comdev1337/kumgram2/commit/022204c4d6) | Ignore absolutely pointless `supports_streaming` video flag.<br>Allows playing (streaming) videos uploaded by retarded bots, whose creators do not know what [`documentAttributeVideo`](https://core.telegram.org/constructor/documentAttributeVideo) is. |
+
+## Before building
+
+1. Improve logos
+
+```bash
+./logo_improvement.sh
+```
+2. [Windows MSVC] If you do not want to stare at 5+ GiB (!) of `.pdb` garbage generated on each build
+
+```bash
+./DISABLE_PDB_GARBAGE.sh
+```
+
+---
+
 # [Telegram Desktop][telegram_desktop] – Official Messenger
 
 This is the complete source code and the build instructions for the official [Telegram][telegram] messenger desktop client, based on the [Telegram API][telegram_api] and the [MTProto][telegram_proto] secure protocol.
