@@ -258,15 +258,9 @@ bool MediaEditManager::CanEditVideoCover(not_null<HistoryItem*> item) {
 	const auto document = (media && media->allowsEditMedia())
 		? media->document()
 		: nullptr;
-	const auto peer = item->history()->peer;
 	return document
 		&& document->isVideoFile()
-		&& !document->dimensions.isEmpty()
-		&& (peer->isBroadcast()
-			|| peer->isMegagroup()
-			|| peer->isChat()
-			|| peer->isSelf()
-			|| peer->isBot());
+		&& !document->dimensions.isEmpty();
 }
 
 void MediaEditManager::editVideoCover(
