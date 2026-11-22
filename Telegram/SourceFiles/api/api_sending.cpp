@@ -1420,6 +1420,7 @@ void SendConfirmedFile(
 		MTPInputMedia individualRefInputMedia;
 		DocumentData *refDoc = nullptr;
 		PhotoData *refPhoto = nullptr;
+		PhotoData *refCover = nullptr;
 
 		QDataStream stream(file->referenceData);
 		stream.setVersion(QDataStream::Qt_5_1);
@@ -1431,14 +1432,19 @@ void SendConfirmedFile(
 			if (auto item = refSession->data().message(
 				FullMsgId(PeerId(peerId), msgId))) {
 				const auto media = item->media();
+				const auto cover = media ? media->videoCover() : nullptr;
+				refCover = cover;
 				if (const auto doc = media ? media->document() : nullptr) {
 					refDoc = doc;
 					individualRefInputMedia = MTP_inputMediaDocument(
-						MTP_flags(file->spoiler
-							? MTPDinputMediaDocument::Flag::f_spoiler
-							: MTPDinputMediaDocument::Flags(0)),
+						MTP_flags((file->spoiler
+								? MTPDinputMediaDocument::Flag::f_spoiler
+								: MTPDinputMediaDocument::Flags(0))
+							| (cover
+								? MTPDinputMediaDocument::Flag::f_video_cover
+								: MTPDinputMediaDocument::Flags(0))),
 						doc->mtpInput(),
-						MTPInputPhoto(), // video_cover
+						(cover ? cover->mtpInput() : MTPInputPhoto()), // video_cover
 						MTPint(), // video_timestamp
 						MTPint(), // ttl_seconds
 						MTPstring()); // query
@@ -1493,6 +1499,7 @@ void SendConfirmedFile(
 			.groupedId = album ? album->groupId : uint64(0),
 			.effectId = local.file->to.options.effectId,
 			.suggest = HistoryMessageSuggestInfo(local.file->to.options),
+			.videoCover = refCover,
 		};
 
 		HistoryItem *createdItem = nullptr;
