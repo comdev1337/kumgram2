@@ -104,6 +104,7 @@ struct HistoryItemCommonFields {
 	bool ignoreForwardFrom = false;
 	bool ignoreForwardCaptions = false;
 	bool mediaSpoiler = false;
+	PhotoData *videoCover = nullptr;
 };
 
 enum class HistoryReactionSource : char {

@@ -785,10 +785,26 @@ Ui::PreparedList ReadMediaRef(not_null<const QMimeData*> data) {
 				file.information->media = std::move(video);
 			}
 
-			const auto mediaView = doc->activeMediaView();
-			if (mediaView && (file.type == Ui::PreparedFile::Type::Video)) {
-				if (const auto img = mediaView->thumbnail()) {
-					preview = img->original();
+			if (file.type == Ui::PreparedFile::Type::Video) {
+				if (const auto cover = media->videoCover()) {
+					if (const auto coverView = cover->activeMediaView()) {
+						for (const auto size : {
+								Data::PhotoSize::Thumbnail,
+								Data::PhotoSize::Small,
+								Data::PhotoSize::Large }) {
+								if (const auto img = coverView->image(size)) {
+									preview = img->original();
+									break;
+								}
+							}
+					}
+				}
+				if (preview.isNull()) {
+					if (const auto mediaView = doc->activeMediaView()) {
+						if (const auto img = mediaView->thumbnail()) {
+							preview = img->original();
+						}
+					}
 				}
 			}
 		} else if (auto photo = media->photo()) {

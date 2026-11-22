@@ -912,6 +912,7 @@ HistoryItem::HistoryItem(
 	const TextWithEntities &caption)
 : HistoryItem(history, fields) {
 	const auto mediaSpoiler = fields.mediaSpoiler;
+	const auto videoCover = fields.videoCover;
 	const auto groupedId = fields.groupedId;
 	const auto scheduled = (fields.flags & MessageFlag::IsOrWasScheduled);
 	createComponentsHelper(std::move(fields));
@@ -919,6 +920,7 @@ HistoryItem::HistoryItem(
 	const auto video = document->video();
 	using Args = Data::MediaFile::Args;
 	_media = std::make_unique<Data::MediaFile>(this, document, Args{
+		.videoCover = videoCover,
 		.hasQualitiesList = video && !video->qualities.empty(),
 		.skipPremiumEffect = !history->session().premium(),
 		.spoiler = mediaSpoiler,
