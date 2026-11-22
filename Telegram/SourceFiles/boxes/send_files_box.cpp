@@ -2122,12 +2122,7 @@ void SendFilesBox::pushBlock(int from, int till) {
 				std::move(submenu),
 				&st::menuIconTTL);
 		}
-		const auto canEditCover = file.isVideoFile()
-			&& (_toPeer->isBroadcast()
-				|| _toPeer->isMegagroup()
-				|| _toPeer->isChat()
-				|| _toPeer->isSelf()
-				|| _toPeer->isBot());
+		const auto canEditCover = file.isVideoFile();
 		if (canEditCover) {
 			const auto edit = [=](Editor::CoverSource source) {
 				applyBlockChanges();
