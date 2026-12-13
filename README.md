@@ -24,6 +24,9 @@ Meme fork of [Telegram Desktop](https://github.com/telegramdesktop/tdesktop), ke
 | [`b1f5333cdf`](https://github.com/comdev1337/kumgram2/commit/b1f5333cdf) | Allow saving and copying restricted channel posts (fake and gay client-side restriction) |
 | [`6d4860ef71`](https://github.com/comdev1337/kumgram2/commit/6d4860ef71) | Kill malicious client-side transcoding of "unsupported" video (`.webm`, `.mkv`, `.m4v`) on upload |
 | [`022204c4d6`](https://github.com/comdev1337/kumgram2/commit/022204c4d6) | Ignore absolutely pointless `supports_streaming` video flag.<br>Allows playing (streaming) videos uploaded by retarded bots, whose creators do not know what [`documentAttributeVideo`](https://core.telegram.org/constructor/documentAttributeVideo) is. |
+| [`0af245e296`](https://github.com/comdev1337/kumgram2/commit/0af245e296) | Edit a video's cover in any chat, not only where upstream allows it |
+| [`44ed060345`](https://github.com/comdev1337/kumgram2/commit/44ed060345) | Carry the video cover when copying a file by reference |
+| [`38f9648783`](https://github.com/comdev1337/kumgram2/commit/38f9648783) | Show bot callback button data in the button tooltip |
 
 ## Before building
 
