@@ -27,7 +27,8 @@ Meme fork of [Telegram Desktop](https://github.com/telegramdesktop/tdesktop), ke
 | [`2dee679f4f`](https://github.com/comdev1337/kumgram2/commit/2dee679f4f) | Edit a video's cover in any chat, not only where upstream allows it |
 | [`263c9b0724`](https://github.com/comdev1337/kumgram2/commit/263c9b0724) | Carry the video cover when copying a file by reference |
 | [`dbfec8e758`](https://github.com/comdev1337/kumgram2/commit/dbfec8e758) | Show bot callback button data in the button tooltip |
-| [`c8612c7f0f`](https://github.com/comdev1337/kumgram2/commit/c8612c7f0f) | Stop partially visible GIFs in the top row from flickering when the window is unfocused |
+| [`6814bbfbbf`](https://github.com/comdev1337/kumgram2/commit/6814bbfbbf) | Fix GIF picker flicker on scroll and when unfocused |
+| [`2b6f7e49f4`](https://github.com/comdev1337/kumgram2/commit/2b6f7e49f4) | Stop reaction rows from disappearing and replaying their layout when multiple chat windows poll reactions at once |
 
 ## Before building
 
