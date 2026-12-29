@@ -6,27 +6,28 @@ Meme fork of [Telegram Desktop](https://github.com/telegramdesktop/tdesktop), ke
 
 | Commit | Change |
 | --- | --- |
-| [`1400b65435`](https://github.com/comdev1337/kumgram2/commit/1400b65435) | Playback speed options: 0.1×–14×, step 0.25× (upstream caps at 0.5×–2.5×) |
-| [`434e15ff2f`](https://github.com/comdev1337/kumgram2/commit/434e15ff2f) | Don't pause music when a video's audio plays |
-| [`3206d85825`](https://github.com/comdev1337/kumgram2/commit/3206d85825) | Improve account-adding flow |
-| [`657fd8a517`](https://github.com/comdev1337/kumgram2/commit/657fd8a517) | Essential script to generate improved app icons/logos |
-| [`6a9b9a6959`](https://github.com/comdev1337/kumgram2/commit/6a9b9a6959) | Disable MSVC generating gigabytes of `.pdb` garbage on every build. Prevent 100% CPU usage. |
-| [`c84a253c24`](https://github.com/comdev1337/kumgram2/commit/c84a253c24) | Right-click the speed gear to toggle speedup |
-| [`2fc2211f33`](https://github.com/comdev1337/kumgram2/commit/2fc2211f33) | Shift + mouse wheel to set playback speed |
-| [`c6f6297731`](https://github.com/comdev1337/kumgram2/commit/c6f6297731) | Helper script to parse video API JSON |
-| [`f32860f1bf`](https://github.com/comdev1337/kumgram2/commit/f32860f1bf) | Allow forwarding fake channels (fake and gay client-side restriction) |
-| [`5942ae84e7`](https://github.com/comdev1337/kumgram2/commit/5942ae84e7) | Experimental: copy/paste files by reference, combine into groups, no reupload required |
-| [`cc54c1a0d1`](https://github.com/comdev1337/kumgram2/commit/cc54c1a0d1) | Support 8K video upload and playback |
-| [`7e28cb8f1a`](https://github.com/comdev1337/kumgram2/commit/7e28cb8f1a) | Follow links inside timestamps in blockquotes |
-| [`2a704caf66`](https://github.com/comdev1337/kumgram2/commit/2a704caf66) | Embed `.webm`, `.mkv` and `.m4v` video files |
-| [`c59181b0be`](https://github.com/comdev1337/kumgram2/commit/c59181b0be) | Script to prepare dependency build garbage |
-| [`2e7555e077`](https://github.com/comdev1337/kumgram2/commit/2e7555e077) | Paste Excel selections as article tables |
-| [`b1f5333cdf`](https://github.com/comdev1337/kumgram2/commit/b1f5333cdf) | Allow saving and copying restricted channel posts (fake and gay client-side restriction) |
-| [`6d4860ef71`](https://github.com/comdev1337/kumgram2/commit/6d4860ef71) | Kill malicious client-side transcoding of "unsupported" video (`.webm`, `.mkv`, `.m4v`) on upload |
-| [`022204c4d6`](https://github.com/comdev1337/kumgram2/commit/022204c4d6) | Ignore absolutely pointless `supports_streaming` video flag.<br>Allows playing (streaming) videos uploaded by retarded bots, whose creators do not know what [`documentAttributeVideo`](https://core.telegram.org/constructor/documentAttributeVideo) is. |
-| [`0af245e296`](https://github.com/comdev1337/kumgram2/commit/0af245e296) | Edit a video's cover in any chat, not only where upstream allows it |
-| [`44ed060345`](https://github.com/comdev1337/kumgram2/commit/44ed060345) | Carry the video cover when copying a file by reference |
-| [`38f9648783`](https://github.com/comdev1337/kumgram2/commit/38f9648783) | Show bot callback button data in the button tooltip |
+| [`d2e8df2567`](https://github.com/comdev1337/kumgram2/commit/d2e8df2567) | Playback speed options: 0.1×–14×, step 0.25× (upstream caps at 0.5×–2.5×) |
+| [`c9f972efc3`](https://github.com/comdev1337/kumgram2/commit/c9f972efc3) | Don't pause music when a video's audio plays |
+| [`3633709057`](https://github.com/comdev1337/kumgram2/commit/3633709057) | Improve account-adding flow |
+| [`8c87403880`](https://github.com/comdev1337/kumgram2/commit/8c87403880) | Essential script to generate improved app icons/logos |
+| [`46358675ed`](https://github.com/comdev1337/kumgram2/commit/46358675ed) | Disable MSVC generating gigabytes of `.pdb` garbage on every build. Cap compiler thread fan-out to leave CPU headroom (`TELEGRAM_BUILD_MP` / `TELEGRAM_BUILD_CGTHREADS` override it). |
+| [`79671a3efb`](https://github.com/comdev1337/kumgram2/commit/79671a3efb) | Right-click the speed gear to toggle speedup |
+| [`1050b30ff8`](https://github.com/comdev1337/kumgram2/commit/1050b30ff8) | Shift + mouse wheel to set playback speed |
+| [`82f361d584`](https://github.com/comdev1337/kumgram2/commit/82f361d584) | Helper script to parse video API JSON |
+| [`c0e7cb4ee8`](https://github.com/comdev1337/kumgram2/commit/c0e7cb4ee8) | Allow forwarding fake channels (fake and gay client-side restriction) |
+| [`c2b3144efc`](https://github.com/comdev1337/kumgram2/commit/c2b3144efc) | Experimental: copy/paste files by reference, combine into groups, no reupload required |
+| [`45035b0300`](https://github.com/comdev1337/kumgram2/commit/45035b0300) | Support 8K video upload and playback |
+| [`3515fbb692`](https://github.com/comdev1337/kumgram2/commit/3515fbb692) | Follow links inside timestamps in blockquotes |
+| [`174168de9e`](https://github.com/comdev1337/kumgram2/commit/174168de9e) | Embed `.webm`, `.mkv` and `.m4v` video files |
+| [`72be3c80ca`](https://github.com/comdev1337/kumgram2/commit/72be3c80ca) | Script to prepare dependency build garbage |
+| [`73fe3eb789`](https://github.com/comdev1337/kumgram2/commit/73fe3eb789) | Paste Excel selections as article tables |
+| [`8922707c27`](https://github.com/comdev1337/kumgram2/commit/8922707c27) | Allow saving and copying restricted channel posts (fake and gay client-side restriction) |
+| [`784b845da4`](https://github.com/comdev1337/kumgram2/commit/784b845da4) | Kill malicious client-side transcoding of "unsupported" video (`.webm`, `.mkv`, `.m4v`) on upload |
+| [`978abe8ed1`](https://github.com/comdev1337/kumgram2/commit/978abe8ed1) | Ignore absolutely pointless `supports_streaming` video flag.<br>Allows playing (streaming) videos uploaded by retarded bots, whose creators do not know what [`documentAttributeVideo`](https://core.telegram.org/constructor/documentAttributeVideo) is. |
+| [`2dee679f4f`](https://github.com/comdev1337/kumgram2/commit/2dee679f4f) | Edit a video's cover in any chat, not only where upstream allows it |
+| [`263c9b0724`](https://github.com/comdev1337/kumgram2/commit/263c9b0724) | Carry the video cover when copying a file by reference |
+| [`dbfec8e758`](https://github.com/comdev1337/kumgram2/commit/dbfec8e758) | Show bot callback button data in the button tooltip |
+| [`c8612c7f0f`](https://github.com/comdev1337/kumgram2/commit/c8612c7f0f) | Stop partially visible GIFs in the top row from flickering when the window is unfocused |
 
 ## Before building
 
