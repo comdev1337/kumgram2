@@ -517,15 +517,14 @@ public:
 			} else if (readResult != internal::ReaderImplementation::ReadResult::Success) { // Read the first frame.
 				return error();
 			}
-			const auto dimensions = _implementation->frameSize();
-			if (dimensions.isEmpty()) {
+			if (!_implementation->renderFrame(frame()->original, frame()->alpha, frame()->index, QSize())) {
 				return error();
 			}
 			frame()->positionMs = _implementation->frameRealTime();
 			frame()->when = ms;
 
-			_width = dimensions.width();
-			_height = dimensions.height();
+			_width = frame()->original.width();
+			_height = frame()->original.height();
 			_durationMs = _implementation->durationMs();
 			return ProcessResult::Started;
 		}
